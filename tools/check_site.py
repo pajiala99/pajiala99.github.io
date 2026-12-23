@@ -48,6 +48,43 @@ WORDS = "zero one two three four five six seven eight nine ten eleven twelve thi
 said = re.search(r"projects: '(\w+) projects\.", page)
 check(said and said.group(1).lower() == WORDS[len(projects)], f"the guide says '{said and said.group(1)} projects'; the page has {len(projects)}")
 
+# the guide: likely questions must get an answer that fits, every project must be known by name, and it must not invent
+ASK = {
+    "How many projects does he have?": f"{len(projects)} are on this page",
+    "Who is Hardik?": "Computer Engineering",
+    "Where is he based?": "Patiala",
+    "What is he working on now?": "newest",
+    "Does he know React?": "use React: SafeTrail",
+    "Does he know JavaScript?": "TypeScript/JavaScript",
+    "Does he know Docker?": "Dockerfile",
+    "Does he know Kubernetes?": "not on his record",
+    "Which project uses Kafka?": "E-Commerce",
+    "What is Raseed built with?": "PyTorch",
+    "Is Parchi deployed on AWS?": "AWS Academy",
+    "Can he start in spring 2027?": "looking for",
+    "Has he done any internships?": "No industry internship",
+    "Why should we hire him?": "first place at BIOS",
+    "What was the hardest bug he fixed?": "deleted every row",
+    "What is his weakest point?": "No industry internship",
+    "What is his phone number?": "Email is the channel",
+    "Is he married?": "The record doesn't say",
+}
+
+
+def cut(start, end):
+    i = script.index(start)
+    return script[i:script.index(end, i) + len(end)]
+
+
+guide = "const EMAIL = 'a@b.c';" + cut("const PROJECTS = [", "\n];") + cut("const listOf = ", "let sampleFn = null") + """;
+const ask = [...JSON.parse(process.argv[1]), ...PROJECTS.map(p => [`What is ${p.title}?`, p.title.split(' ')[0]])];
+const wrong = ask.map(([q, want]) => [q, want, answerLocal(q)]).filter(([, want, got]) => !got.toLowerCase().includes(want.toLowerCase()));
+console.log(JSON.stringify([...wrong, ...TOOLS.filter(t => !t.on.length).map(t => [t.name, 'a project that lists it', 'nothing'])]));"""
+run = subprocess.run(["node", "-e", guide, json.dumps(list(ASK.items()))], capture_output=True, text=True)
+check(run.returncode == 0, "the guide does not run: " + run.stderr.strip()[-300:])
+for question, want, got in json.loads(run.stdout or "[]"):
+    problems.append(f"the guide, asked '{question}', should give '{want}' but gives '{got[:90]}'")
+
 # what search engines and link previews read
 for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
     try:

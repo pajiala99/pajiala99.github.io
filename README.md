@@ -51,4 +51,5 @@ Opening `index.html` as a file works too, except for the two live demos, which f
 
 The check runs on every push. It parses the script, looks for missing pictures and buttons that open a project the page
 doesn't have, validates the structured data, and makes sure the public résumé is one page with no phone number on it.
+It also asks the guide the questions a recruiter would, and every project by name, and fails if an answer doesn't fit.
 `--links` also opens every outside link.
