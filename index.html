@@ -2034,6 +2034,15 @@ function keepScroll() {
   try { at = JSON.parse(sessionStorage.getItem('hxh:at')); } catch (e) {}
   if (at && at[0] === PAGES[pageIdx]) addEventListener('load', () => requestAnimationFrame(() => scrollTo({ top: at[1], behavior: 'instant' })));
 }
+// Two demos live on free servers that sleep when nobody visits and take about a minute to start.
+// They get one nudge as soon as someone starts to use the page, so they are up when the link is clicked.
+function wakeDemos() {
+  const first = ['pointerdown', 'keydown', 'wheel', 'touchstart'], nudge = () => {
+    first.forEach(e => removeEventListener(e, nudge));
+    PROJECTS.flatMap(p => p.links).filter(l => /\.onrender\.com$/.test(l.href)).forEach(l => fetch(l.href + '/api/health', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}));
+  };
+  first.forEach(e => addEventListener(e, nudge, { passive: true }));
+}
 function initPages() {
   root.classList.add('paged');
   $$('[data-count="projects"]').forEach(b => { b.textContent = PROJECTS.length; });
@@ -2055,6 +2064,7 @@ renderFilters();
 renderHunts();
 initLicense();
 initAura();
+wakeDemos();
 initGuide();
 initChat();
 initPalette();
