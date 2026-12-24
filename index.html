@@ -1101,7 +1101,7 @@ const PROJECTS = [
     shots: [
       { src: 'assets/parchi/dashboard.webp', alt: 'Parchi dashboard with five filed bills, the live pipeline strip and spend charts', caption: 'Five bills filed in the offline stack; every AWS hop ticked on the pipeline strip.' },
       { src: 'assets/parchi/document.webp', alt: 'A noisy phone photo of a pharmacy bill beside the extracted fields, a FILED stamp and the checks', caption: 'A noisy phone photo read field by field, with confidences and checks.' },
-      { src: 'assets/parchi/document-dark.webp', alt: 'A GST tax invoice in dark mode with CGST and SGST added up', caption: 'A GST invoice in dark mode: CGST + SGST added, GSTIN verified.' }
+      { src: 'assets/parchi/document-dark.webp', alt: 'A GST tax invoice in dark mode: CGST and SGST added up, the GSTIN checksum passed and every line item read', caption: 'A GST invoice in dark mode: CGST + SGST added, GSTIN verified.' }
     ],
     demo: null, links: [{ label: 'Repository', href: 'https://github.com/pajiala99/parchi' }, { label: 'Course report (PDF)', href: 'https://github.com/pajiala99/parchi/blob/main/docs/REPORT.pdf' }] },
   { id: 'timetable', title: 'SlotWise', sub: 'Academic timetable generator: clash-free timetables for a whole department', date: 'Oct 2026', team: 'Team of 3, with Parth Zutshi and Shikhar Goel',
@@ -1624,7 +1624,7 @@ async function initWinprob() {
   paint();
 }
 
-const SIZE = { 'certificate-bios-2026': [1684, 1191], 'maryada/complaint': [1400, 875], 'maryada/live-monitor': [1400, 875], 'maryada/pack': [1400, 875], 'parchi/architecture': [1600, 1000], 'parchi/dashboard': [1200, 1234], 'parchi/document-dark': [1200, 833], 'parchi/document': [1200, 983], 'raseed/check': [1119, 1600], 'raseed/counter': [739, 1600], 'raseed/today': [1600, 1175] };   // so the panel doesn't jump while its pictures load
+const SIZE = { 'certificate-bios-2026': [1684, 1191], 'maryada/complaint': [1400, 875], 'maryada/live-monitor': [1400, 875], 'maryada/pack': [1400, 875], 'parchi/architecture': [1600, 1000], 'parchi/dashboard': [1200, 1234], 'parchi/document-dark': [1200, 923], 'parchi/document': [1200, 905], 'raseed/check': [1119, 1600], 'raseed/counter': [739, 1600], 'raseed/today': [1600, 1175] };   // so the panel doesn't jump while its pictures load
 const imgHTML = x => { const z = SIZE[x.src.slice(7, x.src.lastIndexOf('.'))]; return `<img src="${x.src}" alt="${esc(x.alt)}"${z ? ` width="${z[0]}" height="${z[1]}"` : ''} loading="lazy">`; };
 const canShare = !finePointer && !!navigator.share;
 function dossierHTML(p) {
