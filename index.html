@@ -374,6 +374,7 @@ td .mk.mo{right:3px}
 .isl-count{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:800 96px var(--display);color:var(--accent);text-shadow:0 4px 30px #000;pointer-events:none}
 .isl-side .btn{margin:0 8px 8px 0}
 .isl-words{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.isl-status,.isl-ref{scroll-margin-bottom:20px}
 .isl-status{margin:10px 0 8px;min-height:1.5em;font:500 12.5px var(--mono);color:var(--muted)}
 .isl-top{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .isl-top li{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 4.4em;gap:10px;align-items:center;font-size:14px;color:var(--text-2)}
@@ -1410,6 +1411,11 @@ function initIsl() {
   const status = t => { el.status.textContent = t; };
   const clear = () => { el.top.innerHTML = ''; el.ref.textContent = ''; };
   const showTop = top => { el.top.innerHTML = top.map(([w, p]) => `<li><span>${esc(pretty(w))}</span><span class="bar"><i style="width:${(p * 100).toFixed(1)}%"></i></span><b>${pct(p)}</b></li>`).join(''); };
+  // on a phone the progress and the answer sit below the screen: bring them into view, unless the visitor has moved on
+  const show = (box, btn) => {
+    const b = btn.getBoundingClientRect();
+    if (b.bottom > 0 && b.top < innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+  };
   let clips = [], pick = 0, busy = false;
   const setBusy = b => { busy = b; el.run.disabled = b; };
   fetch(ISL_DIR + 'clips.json').then(r => r.json()).then(d => {
@@ -1437,7 +1443,7 @@ function initIsl() {
   el.run.addEventListener('click', async () => {
     if (busy || !clips.length) return;
     const c = clips[pick], abort = new AbortController(), stop = () => abort.abort();
-    setBusy(true); clear(); liveStop = stop;
+    setBusy(true); clear(); liveStop = stop; show(el.status, el.run);
     let ex = null, url = null;
     try {
       const P = await islLoad(status);
@@ -1459,6 +1465,7 @@ function initIsl() {
       showTop(top);
       status(`${frames.length} frames → 64 × 478 features → ${P.classes.length} words`);
       el.ref.innerHTML = `Python on the same file: ${esc(pretty(c.python.top1))} ${pct(c.python.p)}` + (top[0][0] === c.python.top1 ? ' · <b>same word ✓</b>' : ' · a different word');
+      show(el.ref, el.run);
     } catch (e) {
       if (!(e && e.name === 'AbortError')) status('Something went wrong: ' + (e && e.message || e) + '. Run the model again to retry.');
     } finally {
@@ -1473,7 +1480,7 @@ function initIsl() {
   // record.py saves webcam clips ("unmirrored, like the dataset"); only the view is mirrored, like a selfie
   el.cam.addEventListener('click', async () => {
     if (busy) return;
-    setBusy(true); el.cam.disabled = true; clear();
+    setBusy(true); el.cam.disabled = true; clear(); show(el.status, el.cam);
     let gone = false;
     liveStop = () => { gone = true; };
     try {
@@ -1498,6 +1505,7 @@ function initIsl() {
         showTop(P.isl.topK(await P.clf.predict(frames, P.aspect(work.width, work.height)), P.classes, 5));
         status(`${frames.length} frames → 64 × 478 features → ${P.classes.length} words`);
         el.ref.textContent = 'Each word was learned from one or a few signers, so a wrong answer on your signing is expected.';
+        show(el.ref, el.rec);
       };
       const loop = now => {
         if (!alive) return;
@@ -1518,7 +1526,7 @@ function initIsl() {
         el.badge.textContent = `● REC ${Math.min(5, (now - rec.t0) / 1000).toFixed(1)} s`;
         if (now - rec.t0 >= 5000) { const frames = rec.frames; rec = null; finish(frames); }
       };
-      el.rec.onclick = () => { if (rec) return; clear(); el.rec.disabled = true; rec = { t0: performance.now() + 3000, frames: [] }; status('Get ready…'); };
+      el.rec.onclick = () => { if (rec) return; clear(); el.rec.disabled = true; rec = { t0: performance.now() + 3000, frames: [] }; status('Get ready…'); show(el.canvas, el.rec); };
       liveStop = () => {
         alive = false; cancelAnimationFrame(raf); off(); ex.close();
         el.rec.disabled = true; el.cam.disabled = false; el.badge.hidden = el.count.hidden = true;
