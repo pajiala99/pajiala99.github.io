@@ -20,10 +20,27 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Hardik Pajiala: I build the whole system, not one layer of it. First place, BIOS 2026. Beside it, SafeTrail's landslide warning on a phone.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@500..700&family=Outfit:wght@400..900&display=swap">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* The fonts are served from here (licence: assets/fonts/OFL.txt). The stand-ins below are the device's own fonts,
+   stretched to the same width, so the page doesn't jump when the real ones arrive. */
+@font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Outfit";src:url(assets/fonts/outfit.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter alt";src:local("Arial"),local("ArialMT");font-weight:400 500;size-adjust:107.5%;ascent-override:90.1%;descent-override:22.4%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Inter alt";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 700;size-adjust:102%;ascent-override:95.0%;descent-override:23.6%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Inter alt 2";src:local("Roboto"),local("Roboto-Regular");font-weight:400 500;size-adjust:107.3%;ascent-override:90.3%;descent-override:22.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Inter alt 2";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;size-adjust:107.5%;ascent-override:90.1%;descent-override:22.4%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Outfit alt";src:local("Arial"),local("ArialMT");font-weight:400 500;size-adjust:97%;ascent-override:103.1%;descent-override:26.8%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Outfit alt";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 800;size-adjust:97.4%;ascent-override:102.7%;descent-override:26.7%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Outfit alt";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:900;size-adjust:102.2%;ascent-override:97.8%;descent-override:25.4%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Outfit alt 2";src:local("Roboto"),local("Roboto-Regular");font-weight:400 500;size-adjust:98%;ascent-override:102.0%;descent-override:26.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Outfit alt 2";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 800;size-adjust:103.7%;ascent-override:96.4%;descent-override:25.1%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Outfit alt 2";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:900;size-adjust:108.3%;ascent-override:92.3%;descent-override:24.0%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Mono alt";src:local("Menlo"),local("Menlo-Regular"),local("DejaVu Sans Mono");size-adjust:99.7%;ascent-override:102.3%;descent-override:30.1%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Mono alt 2";src:local("Consolas");size-adjust:109.1%;ascent-override:93.5%;descent-override:27.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Mono alt 3";src:local("Droid Sans Mono"),local("Roboto Mono"),local("Courier New");size-adjust:100%;ascent-override:102.0%;descent-override:30.0%;line-gap-override:0%;unicode-range:U+0000-00FF,U+2000-206F}
 :root{
   color-scheme:dark;
   --ink:#100E0F;--ink-2:#181516;--ink-3:#211D1F;
@@ -33,9 +50,9 @@
   --accent-t:#EE4E58;  /* the same red, light enough for small text: at least 4.5:1 on every background here */
   --scarlet:#e8283f;--eye:#7187b8;
   --enh:#f0a93b;--tra:#4fc7e0;--emi:#ff7a59;--con:#a98bff;--man:#5fd68f;--spe:#f266b0;
-  --display:"Outfit","Inter",system-ui,sans-serif;
-  --sans:"Inter",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:"Outfit","Outfit alt","Outfit alt 2",system-ui,sans-serif;
+  --sans:"Inter","Inter alt","Inter alt 2",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Mono alt","Mono alt 2","Mono alt 3",ui-monospace,monospace;
   --gutter:clamp(16px,4vw,40px);
   --dock:0px;--pager:76px;
 }
