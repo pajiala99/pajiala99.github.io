@@ -189,15 +189,17 @@ a.ibtn{text-decoration:none}
 .brand{flex-shrink:0}
 @media (max-width:1280px){.tools a.ibtn .lbl{display:none}}
 @media (max-width:480px){.brand-name{display:none}}
-.proofs{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:6px;padding-block:14px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
-.proof-item{display:inline-flex;align-items:baseline;gap:10px;padding:6px 22px 6px 0;margin-right:22px;border:0;border-right:1px solid var(--line-soft);background:none;color:var(--text-2);font:500 13.5px var(--mono);cursor:pointer;text-align:left}
-.proof-item:last-child{border-right:0}
+.proofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;padding-block:6px 14px}
+.proof-item{display:grid;grid-template-columns:17ch minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:12px 2px;border:0;border-bottom:1px solid var(--line-soft);background:none;color:var(--text-2);font:500 13px var(--mono);cursor:pointer;text-align:left;transition:border-color .2s}
+.proof-item em{font-style:normal}
+@media (hover:hover){.proof-item:hover{border-color:var(--accent)}}
+@media (max-width:1179px){.proofs{grid-template-columns:minmax(0,1fr);width:min(100%,760px);margin-inline:auto}}
 .proof-item b{color:var(--text);font-weight:600}
 .proof-item i{font-style:normal;color:var(--accent-t)}
 .proof-item:hover b{color:var(--accent-t)}
 @media (max-width:640px){
-  .proof-item{display:grid;grid-template-columns:1fr auto;gap:0 12px;width:100%;margin:0;padding:9px 0;border-right:0}
-  .proof-item span{grid-area:2/1}
+  .proof-item{grid-template-columns:1fr auto;gap:3px 12px}
+  .proof-item span{grid-area:2/1/3/3;text-wrap:balance}
   .proof-item i{grid-area:1/2}
   .landing .mh-tag{letter-spacing:.2em}
   .landing .mh-stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
@@ -530,7 +532,7 @@ h2{font-weight:800;letter-spacing:-.03em}
 .mq-track span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:12px;background:var(--accent);vertical-align:2px}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
-.landing .proofs{align-self:stretch;justify-content:center;text-align:left;margin-top:0;border-top:0}
+.landing .proofs{align-self:stretch}
 
 /* about: rules beside the ID card */
 .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -611,12 +613,13 @@ h2{font-weight:800;letter-spacing:-.03em}
     <div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
     <div class="proofs" aria-label="Proof at a glance">
     <button class="proof-item" type="button" data-open="safetrail"><b>SafeTrail</b><span>first place, BIOS 2026</span><i>✓</i></button>
-    <button class="proof-item" type="button" data-open="cricket"><b>Cricket lakehouse</b><span>19 / 19 quality checks pass</span><i>✓</i></button>
+    <button class="proof-item" type="button" data-open="cricket"><b>Cricket lakehouse</b><span>2.03M real balls, 0.848 AUC on unseen matches</span><i>✓</i></button>
     <button class="proof-item" type="button" data-open="raseed"><b>Raseed</b><span>Tech4Bharat 2026 finalist, one of 8 teams</span><i>✓</i></button>
     <button class="proof-item" type="button" data-open="pramaan"><b>PRAMAAN</b><span>68 tests, prompt injection included</span><i>✓</i></button>
     <button class="proof-item" type="button" data-open="maryada"><b>Maryada</b><span>31 / 31 breaches caught on a noisy phone line</span><i>✓</i></button>
-    <button class="proof-item" type="button" data-open="parchi"><b>Parchi</b><span>serverless pipeline, deployed on AWS, 118 tests</span><i>✓</i></button>
-    <button class="proof-item" type="button" data-open="isl"><b>Sign-language model</b><span>runs in your browser, same word as Python on 178 / 178 clips</span><i>✓</i></button>
+    <button class="proof-item" type="button" data-open="parchi"><b>Parchi</b><span>serverless, deployed on AWS, 118 tests</span><i>✓</i></button>
+    <button class="proof-item" type="button" data-open="isl"><b>Ishara</b><span>sign language, 95.8% on 315 words</span><i>✓</i></button>
+    <button class="proof-item" type="button" data-filter="all" data-jump="1"><b>All <em data-count="projects">14</em> projects</b><span>the problem, the results, what I learned</span><i>→</i></button>
   </div>
   </section>
 
