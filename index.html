@@ -354,15 +354,13 @@ td .mk.mo{right:3px}
 .totals span{display:inline-flex;gap:8px;align-items:baseline;font-size:14px;color:var(--text-2)}
 .totals b{font:800 22px var(--display);color:var(--text);font-variant-numeric:tabular-nums}
 .totals .gain{font:600 13px var(--mono);color:var(--man)}
-.wpa-scroll{overflow-x:auto;margin:10px 0}
-.wpa{width:100%;min-width:480px;height:auto;display:block}
-.wpa .bar{fill:var(--line)}
-.wpa .bar.hi{fill:var(--accent)}
-.wpa .lbl{fill:var(--text-2);font:500 13px var(--sans)}
-.wpa .grp{fill:var(--muted);font:500 10.5px var(--mono);letter-spacing:.12em}
-.wpa .tick{stroke:var(--line-soft);stroke-width:1}
-.wpa .tl{fill:var(--muted);font:500 10.5px var(--mono)}
-.wpa .val{fill:var(--text);font:600 12.5px var(--mono)}
+.wpa{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:9px 12px;align-items:center;margin:14px 0}
+.wpa p{grid-column:1/-1;margin:6px 0 -2px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wpa span{font-size:13px;color:var(--text-2)}
+.wpa b{font:600 12.5px var(--mono);font-variant-numeric:tabular-nums}
+.wpa i{height:12px;border-radius:0 4px 4px 0;background:var(--line-soft)}  /* the whole track is 1, a perfect ranking */
+.wpa i::before{content:"";display:block;width:calc(var(--v)*100%);height:100%;border-radius:0 4px 4px 0;background:#6a615d}
+.wpa i.hi::before{background:var(--accent)}
 .live-tag{display:inline-flex;align-items:center;gap:7px;margin:0 0 8px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--man)}
 .live-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--man);box-shadow:0 0 8px var(--man)}
 .demo .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -394,7 +392,14 @@ td .mk.mo{right:3px}
 .wi-ctl{display:grid;gap:12px}
 .wi-ctl label{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;color:var(--text-2)}
 .wi-ctl output{font:600 14px var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
-.wi-ctl input{grid-column:1/-1;width:100%;margin:0;height:28px;accent-color:var(--accent)}
+.wi-ctl input{grid-column:1/-1;width:100%;margin:0;height:32px;accent-color:var(--accent);cursor:pointer}
+@media (forced-colors:none){
+  .wi-ctl input{--x:calc(12px + var(--p,.5)*(100% - 24px));-webkit-appearance:none;appearance:none;background:none}
+  .wi-ctl input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--x),var(--line) var(--x))}
+  .wi-ctl input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--x),var(--line) var(--x))}
+  .wi-ctl input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:24px;height:24px;margin-top:-9px;border:6px solid var(--accent);border-radius:50%;background:var(--text)}
+  .wi-ctl input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border:6px solid var(--accent);border-radius:50%;background:var(--text)}
+}
 .wi-big{margin:0;display:flex;flex-direction:column;gap:6px}
 .wi-big b{font:800 clamp(46px,6vw,62px)/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
 .wi-big span{font-size:14px;color:var(--text-2)}
@@ -407,10 +412,10 @@ td .mk.mo{right:3px}
 .wi-curve .ax{stroke:var(--line-soft);stroke-width:1}
 .wi-curve .tx{fill:var(--muted);font:500 11px var(--mono)}
 .wi-curve .rare{fill:var(--ink-3)}
-.wi-curve .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.wi-curve .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .wi-curve .at{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
 .wi-curve .dot{fill:var(--accent);stroke:var(--ink);stroke-width:2.5}
-@media (max-width:700px){.isl-grid,.wi-grid{grid-template-columns:1fr}.wi-curve .tx{font-size:19px}}
+@media (max-width:700px){.isl-grid,.wi-grid{grid-template-columns:1fr}.wi-curve .tx{font-size:21px}.wi-curve .dot{r:10px;stroke-width:5}}
 #palette{width:min(620px,calc(100vw - 24px));margin:12vh auto auto}
 .pz{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -20px #000}
 .p-in{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
@@ -1322,21 +1327,11 @@ function initAssign() {
 }
 function wpaHTML() {
   const rows = [
-    { g: 'BATTERS', l: 'WPA per ball', v: 0.37, hi: 1 }, { g: '', l: 'Strike rate', v: 0.27 },
-    { g: 'BOWLERS', l: 'Wickets per ball', v: 0.69 }, { g: '', l: 'WPA per ball', v: 0.46, hi: 1 }, { g: '', l: 'Economy rate', v: 0.13 }
+    { g: 'Batters', l: 'WPA per ball', v: 0.37, hi: 1 }, { l: 'Strike rate', v: 0.27 },
+    { g: 'Bowlers', l: 'Wickets per ball', v: 0.69 }, { l: 'WPA per ball', v: 0.46, hi: 1 }, { l: 'Economy rate', v: 0.13 }
   ];
-  const W = 600, L = 196, BW = 350, RH = 34, top = 12; const H = top + rows.length * RH + 30;
-  let s = `<svg class="wpa" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spearman correlation with hidden player skill. Batters: WPA per ball 0.37, strike rate 0.27. Bowlers: wickets per ball 0.69, WPA per ball 0.46, economy rate 0.13.">`;
-  [0, 0.25, 0.5, 0.75, 1].forEach(v => { const x = L + v * BW; s += `<line class="tick" x1="${x}" y1="${top - 4}" x2="${x}" y2="${H - 24}"/><text class="tl" x="${x}" y="${H - 8}" text-anchor="middle">${v === 0 ? '0' : v.toFixed(2).replace(/^0/, '')}</text>`; });
-  rows.forEach((r, i) => {
-    const y = top + i * RH;
-    if (r.g) s += `<text class="grp" x="0" y="${y + 21}">${r.g}</text>`;
-    s += `<text class="lbl" x="${L - 12}" y="${y + 21}" text-anchor="end">${r.l}</text>`;
-    s += `<rect class="bar${r.hi ? ' hi' : ''}" x="${L}" y="${y + 7}" width="${(r.v * BW).toFixed(1)}" height="${RH - 14}" rx="4"/>`;
-    s += `<text class="val" x="${(L + r.v * BW + 8).toFixed(1)}" y="${y + 21}">${r.v.toFixed(2)}</text>`;
-  });
-  s += '</svg>';
-  return `<div class="demo"><h3>Does the metric find real skill?</h3><p class="demo-note">Spearman rank correlation between each statistic and the simulator's hidden player skill (1 = perfect ranking). Red bars are Win Probability Added, the metric this project introduces.</p><div class="wpa-scroll">${s}</div><p class="demo-note">WPA beats strike rate and economy because it knows the game situation. Wickets per ball still ranks bowlers best, so the write-up says so: impact metrics complement traditional statistics rather than replace them.</p></div>`;
+  const s = rows.map(r => `${r.g ? `<p>${r.g}</p>` : ''}<span>${r.l}</span><i${r.hi ? ' class="hi"' : ''} style="--v:${r.v}"></i><b>${r.v.toFixed(2)}</b>`).join('');
+  return `<div class="demo"><h3>Does the metric find real skill?</h3><p class="demo-note">Spearman rank correlation between each statistic and the simulator's hidden player skill. A full track is 1, a perfect ranking. Red bars are Win Probability Added, the metric this project introduces.</p><div class="wpa" role="img" aria-label="Spearman correlation with hidden player skill. Batters: WPA per ball 0.37, strike rate 0.27. Bowlers: wickets per ball 0.69, WPA per ball 0.46, economy rate 0.13.">${s}</div><p class="demo-note">WPA beats strike rate and economy because it knows the game situation. Wickets per ball still ranks bowlers best, so the write-up says so: impact metrics complement traditional statistics rather than replace them.</p></div>`;
 }
 /* ================= live models ================= */
 // Both models run in the visitor's browser: GitHub Pages only serves files, so nothing here calls a server.
@@ -1567,6 +1562,8 @@ let wpData = null;
 async function initWinprob() {
   const O = $('#wiO'), W = $('#wiW'), R = $('#wiR');
   if (!O) return;
+  const fill = () => [O, W, R].forEach(i => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) || 0));
+  fill();
   try { wpData ??= await fetch('assets/cricket/winprob_grid.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
   catch (e) { $('#wiP').textContent = '–'; $('#wiLine').textContent = 'Could not load the model’s predictions.'; return; }
   const g = wpData.grid, m = wpData.model, a = wpData.assumptions, curve = $('#wiCurve');
@@ -1610,6 +1607,7 @@ async function initWinprob() {
       : `<b>What the sliders don't set.</b> So far: ${runs}/${10 - w} after ${done} over${done > 1 ? 's' : ''}, ${src === 'median' ? `the median of ${n.toLocaleString('en')} real chases at that point` : `scored at par pace, because fewer than 10 real chases were ever ${10 - w} down after ${done} overs`}. Target ${runs + r}; ground par ${a.venue_par}; men's T20.`;
     curve.setAttribute('aria-label', `Win probability against runs needed, with ${o} overs left and ${w} wickets in hand`);
     draw(row, sup, r, max);
+    fill();
   };
   [O, W, R].forEach(i => i.addEventListener('input', paint));
   paint();
